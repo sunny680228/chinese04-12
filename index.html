@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>寫作魔法工坊：教室裡的「小精靈」</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Noto Sans TC', 'Inter', sans-serif;
+      background-color: #fdf8f0;
+      background-image: radial-gradient(#e7d8c1 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .tab-active {
+      background-color: #d97706;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.3);
+    }
+    .manuscript-paper {
+      background-image: linear-gradient(transparent 95%, #e5e7eb 95%);
+      background-size: 100% 2.1rem;
+      line-height: 2.1rem;
+    }
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(225, 29, 72, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); }
+    }
+    .recording-pulse {
+      animation: pulse-ring 1.5s infinite;
+    }
+    /* Custom scrollbar for smooth aesthetic */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #fef3c7;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #f59e0b;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="text-stone-800 min-h-screen flex flex-col">
+
+  <!-- Toast Notification (Replaces alert) -->
+  <div id="toast" class="fixed bottom-6 left-1/2 transform -translate-x-1/2 z-50 hidden transition-all duration-300">
+    <div class="bg-stone-800 text-amber-100 px-5 py-3 rounded-2xl shadow-xl flex items-center gap-2 text-sm sm:text-base font-medium border border-amber-500/40">
+      <span id="toast-icon">✨</span>
+      <span id="toast-msg">提示訊息</span>
+    </div>
+  </div>
+
+  <!-- Top Header -->
+  <header class="bg-gradient-to-r from-amber-700 via-amber-600 to-orange-600 text-white shadow-md sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 py-3 sm:py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center text-2xl shadow-inner shrink-0">
+          🧚‍♂️
+        </div>
+        <div>
+          <div class="text-xs sm:text-sm text-amber-100 font-medium tracking-wide">康軒四上第 12 課〈老鞋匠和小精靈〉寫作遷移</div>
+          <h1 class="text-lg sm:text-2xl font-black tracking-tight">寫作魔法工坊：教室裡的「小精靈」</h1>
+        </div>
+      </div>
+
+      <!-- Navigation Steps -->
+      <nav class="flex items-center gap-1.5 sm:gap-2 bg-amber-900/30 p-1.5 rounded-2xl overflow-x-auto">
+        <button onclick="switchTab('structure')" id="nav-structure" class="tab-btn tab-active px-3 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all">
+          1. 結構與魔法
+        </button>
+        <button onclick="switchTab('workshop')" id="nav-workshop" class="tab-btn text-amber-100 hover:bg-white/10 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all">
+          2. 分段寫作台
+        </button>
+        <button onclick="switchTab('checklist')" id="nav-checklist" class="tab-btn text-amber-100 hover:bg-white/10 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all">
+          3. 檢核與成品
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+
+    <!-- ==================== TAB 1: 結構與寫作魔法 ==================== -->
+    <section id="tab-structure" class="space-y-6">
+      <!-- Intro Banner -->
+      <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-amber-200/80 flex flex-col md:flex-row items-center gap-5">
+        <div class="text-5xl sm:text-6xl bg-amber-100 p-4 rounded-3xl shrink-0">👞✨</div>
+        <div class="space-y-2 text-center md:text-left">
+          <span class="inline-block bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full">寫作任務大公開</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-stone-800">尋找你身邊默默付出的「小精靈」！</h2>
+          <p class="text-stone-600 text-sm sm:text-base leading-relaxed">
+            在〈老鞋匠和小精靈〉中，小精靈總是在半夜悄悄幫老鞋匠把難題解決。其實，在我們的教室或家裡，也常有像小精靈一樣默默幫忙的人（例如：熱心的值日生、早起準備早餐的家人、辛苦的老師）。讓我們一起借用課文的<strong class="text-amber-700">「四段式起承轉合」</strong>與<strong class="text-amber-700">「寫作魔法」</strong>，寫出一篇溫暖動人的故事吧！
+          </p>
+        </div>
+      </div>
+
+      <!-- 4-Stage Story Blueprint -->
+      <div>
+        <h3 class="text-lg font-extrabold text-stone-800 mb-3 flex items-center gap-2">
+          <span class="w-7 h-7 rounded-xl bg-amber-600 text-white inline-flex items-center justify-center text-sm">🗺️</span>
+          課文結構遷移圖（點擊卡片查看寫作秘訣）
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Stage 1 -->
+          <div class="bg-white rounded-3xl p-5 border-2 border-rose-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="bg-rose-100 text-rose-800 text-xs font-extrabold px-3 py-1 rounded-full">第一段（起）</span>
+                <span class="text-xl">😟➔😲</span>
+              </div>
+              <h4 class="font-bold text-lg text-stone-800 mb-1">遇到麻煩與奇蹟</h4>
+              <p class="text-xs text-rose-700 font-semibold mb-2">課文對照：買不起皮革 ➔ 隔天出現新鞋</p>
+              <p class="text-sm text-stone-600 leading-relaxed">交代時間、地點，寫出原本凌亂或困難的狀況，以及發現事情「神奇變好」的驚訝心情。</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-rose-100 text-xs text-stone-500">
+              💡 推薦成語：<span class="font-bold text-rose-700">百思不解、喜出望外</span>
+            </div>
+          </div>
+
+          <!-- Stage 2 -->
+          <div class="bg-white rounded-3xl p-5 border-2 border-amber-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="bg-amber-100 text-amber-800 text-xs font-extrabold px-3 py-1 rounded-full">第二段（承）</span>
+                <span class="text-xl">👀👂</span>
+              </div>
+              <h4 class="font-bold text-lg text-stone-800 mb-1">偷偷觀察發現真相</h4>
+              <p class="text-xs text-amber-700 font-semibold mb-2">課文對照：半夜躲起來 ➔ 看見小精靈做鞋</p>
+              <p class="text-sm text-stone-600 leading-relaxed">決定找出真相！運用「聽覺（聲音）」和「視覺（動作）」摹寫，刻劃那位小精靈認真的模樣。</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-amber-100 text-xs text-stone-500">
+              💡 推薦句型：<span class="font-bold text-amber-700">與其……不如……</span>
+            </div>
+          </div>
+
+          <!-- Stage 3 -->
+          <div class="bg-white rounded-3xl p-5 border-2 border-sky-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="bg-sky-100 text-sky-800 text-xs font-extrabold px-3 py-1 rounded-full">第三段（轉）</span>
+                <span class="text-xl">🎁💝</span>
+              </div>
+              <h4 class="font-bold text-lg text-stone-800 mb-1">體貼需要準備答謝</h4>
+              <p class="text-xs text-sky-700 font-semibold mb-2">課文對照：看到破衣光腳 ➔ 做新衣新鞋</p>
+              <p class="text-sm text-stone-600 leading-relaxed">寫出內心的感動，觀察對方「真正需要什麼」，並偷偷準備一份貼心的禮物或感謝行動。</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-sky-100 text-xs text-stone-500">
+              💡 推薦成語：<span class="font-bold text-sky-700">目不轉睛、感動不已</span>
+            </div>
+          </div>
+
+          <!-- Stage 4 -->
+          <div class="bg-white rounded-3xl p-5 border-2 border-emerald-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="bg-emerald-100 text-emerald-800 text-xs font-extrabold px-3 py-1 rounded-full">第四段（合）</span>
+                <span class="text-xl">🥰🌈</span>
+              </div>
+              <h4 class="font-bold text-lg text-stone-800 mb-1">驚喜時刻與雙向幸福</h4>
+              <p class="text-xs text-emerald-700 font-semibold mb-2">課文對照：精靈手舞足蹈 ➔ 夫妻充滿幸福</p>
+              <p class="text-sm text-stone-600 leading-relaxed">描寫對方收到感謝時的表情與動作，並寫下自己體會到「知恩圖報最快樂」的溫暖感受。</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-emerald-100 text-xs text-stone-500">
+              💡 推薦成語：<span class="font-bold text-emerald-700">滿心歡喜、手舞足蹈</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Transferable Writing Techniques -->
+      <div class="bg-amber-50/90 rounded-3xl p-5 sm:p-6 border border-amber-200">
+        <h3 class="text-lg font-extrabold text-amber-900 mb-4 flex items-center gap-2">
+          <span>🪄</span> 三大可遷移寫作魔法（讓你的文章更生動！）
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-white p-4 rounded-2xl shadow-sm border border-amber-100">
+            <div class="font-bold text-amber-800 mb-1">魔法一：五感摹寫放大細節</div>
+            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+              不要只寫「他很辛苦打掃」，試著加入<strong class="text-amber-700">聲音（聽覺）</strong>和<strong class="text-amber-700">動作（視覺）</strong>：<br>
+              <span class="italic text-stone-500">「掃把刷過地面發出『沙沙、沙沙』的聲音，他彎著腰把紙屑掃得一乾二淨。」</span>
+            </p>
+          </div>
+          <div class="bg-white p-4 rounded-2xl shadow-sm border border-amber-100">
+            <div class="font-bold text-amber-800 mb-1">魔法二：人物神態成語庫</div>
+            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+              用精準的四字語詞代替平淡的「很驚訝、很開心」：<br>
+              疑惑時用<strong class="text-amber-700">「百思不解」</strong>；驚喜時用<strong class="text-amber-700">「喜出望外」</strong>；專注看著用<strong class="text-amber-700">「目不轉睛」</strong>。
+            </p>
+          </div>
+          <div class="bg-white p-4 rounded-2xl shadow-sm border border-amber-100">
+            <div class="font-bold text-amber-800 mb-1">魔法三：行動式的感恩結尾</div>
+            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+              結尾不要只寫「謝謝你」，要學習老鞋匠夫妻<strong class="text-amber-700">觀察對方的需要</strong>（例如：遞上一杯溫水、幫他分擔工作），讓善意流動起來！
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-5 text-center">
+          <button onclick="switchTab('workshop')" class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-6 py-3 rounded-2xl shadow-md hover:shadow-lg transition-all inline-flex items-center gap-2 text-sm sm:text-base">
+            <span>學會魔法了！開始進入分段寫作台</span>
+            <span>➔</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: 分段寫作台 ==================== -->
+    <section id="tab-workshop" class="hidden space-y-5">
+      <!-- Topic Selection & Title Bar -->
+      <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-amber-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex-1">
+          <label for="essay-title" class="block text-xs font-bold text-amber-800 mb-1">📝 我的作文題目（可自由修改）：</label>
+          <input id="essay-title" type="text" value="教室裡的「小精靈」" oninput="saveDraft()"
+            class="w-full text-lg sm:text-xl font-extrabold text-stone-800 bg-amber-50/70 border border-amber-300 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-bold text-stone-500">快速套用主題靈感：</span>
+          <button onclick="setTopic('教室裡的「小精靈」')" class="text-xs bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold px-3 py-2 rounded-xl transition">🏫 教室小精靈</button>
+          <button onclick="setTopic('家裡的「神祕小精靈」')" class="text-xs bg-orange-100 hover:bg-orange-200 text-orange-900 font-bold px-3 py-2 rounded-xl transition">🏠 家裡小精靈</button>
+          <button onclick="loadSampleDraft()" class="text-xs bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold px-3 py-2 rounded-xl transition">📖 填入示範草稿</button>
+        </div>
+      </div>
+
+      <!-- Main Split Workspace: Left (Prompts & Editor) / Right (Word & Sentence Bank) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        
+        <!-- Left 7 Cols: Paragraph Stepper + Prompt Questions + Textarea -->
+        <div class="lg:col-span-7 space-y-4">
+          <!-- Paragraph Selector Pills -->
+          <div class="grid grid-cols-4 gap-2 bg-white p-2 rounded-2xl shadow-sm border border-amber-200">
+            <button onclick="selectPara(0)" id="p-btn-0" class="p-tab-btn bg-amber-600 text-white py-2 px-2 rounded-xl text-xs sm:text-sm font-bold transition text-center">
+              第一段（起）<br><span class="text-[11px] font-normal opacity-90" id="p-count-0">0 字</span>
+            </button>
+            <button onclick="selectPara(1)" id="p-btn-1" class="p-tab-btn bg-stone-100 text-stone-700 hover:bg-amber-50 py-2 px-2 rounded-xl text-xs sm:text-sm font-bold transition text-center">
+              第二段（承）<br><span class="text-[11px] font-normal opacity-80" id="p-count-1">0 字</span>
+            </button>
+            <button onclick="selectPara(2)" id="p-btn-2" class="p-tab-btn bg-stone-100 text-stone-700 hover:bg-amber-50 py-2 px-2 rounded-xl text-xs sm:text-sm font-bold transition text-center">
+              第三段（轉）<br><span class="text-[11px] font-normal opacity-80" id="p-count-2">0 字</span>
+            </button>
+            <button onclick="selectPara(3)" id="p-btn-3" class="p-tab-btn bg-stone-100 text-stone-700 hover:bg-amber-50 py-2 px-2 rounded-xl text-xs sm:text-sm font-bold transition text-center">
+              第四段（合）<br><span class="text-[11px] font-normal opacity-80" id="p-count-3">0 字</span>
+            </button>
+          </div>
+
+          <!-- Guiding Questions Card -->
+          <div class="bg-amber-50 rounded-3xl p-4 sm:p-5 border border-amber-200 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <h3 id="para-guide-title" class="font-extrabold text-amber-900 text-base sm:text-lg">第一段（起）：遇到麻煩或發現奇妙現象</h3>
+              <span id="para-guide-badge" class="text-xs bg-amber-200 text-amber-900 font-bold px-2.5 py-1 rounded-full">建議 60～100 字</span>
+            </div>
+            <p class="text-xs text-amber-800 mb-2 font-medium">💡 思考下面的寫作提問，把答案串連起來就是一段好文章：</p>
+            <ul id="para-questions" class="space-y-1.5 text-xs sm:text-sm text-stone-700 list-disc list-inside">
+              <!-- Populated by JS -->
+            </ul>
+          </div>
+
+          <!-- Writing Textarea -->
+          <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-stone-200">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-bold text-stone-500">✍️ 段落寫作區（系統會自動儲存你的進度）</span>
+              <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                <button onclick="toggleVoiceInput()" id="btn-voice" type="button"
+                  class="text-xs bg-rose-100 hover:bg-rose-200 text-rose-800 border border-rose-300 font-bold px-3 py-1.5 rounded-xl transition flex items-center gap-1.5 shadow-sm"
+                  title="點擊開始說話輸入文字（支援說出「逗號」、「句號」、「驚嘆號」）">
+                  <span id="voice-icon">🎙️</span>
+                  <span id="voice-label">語音輸入</span>
+                </button>
+                <button onclick="insertPunctuation('「」')" class="text-xs bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold px-2.5 py-1.5 rounded-lg" title="插入引號">「」</button>
+                <button onclick="insertPunctuation('，')" class="text-xs bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold px-2.5 py-1.5 rounded-lg">，</button>
+                <button onclick="insertPunctuation('。')" class="text-xs bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold px-2.5 py-1.5 rounded-lg">。</button>
+                <button onclick="insertPunctuation('！')" class="text-xs bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold px-2.5 py-1.5 rounded-lg">！</button>
+              </div>
+            </div>
+
+            <!-- Live Voice Recognition Status Bar -->
+            <div id="voice-status-bar" class="hidden mb-2 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-xs">
+              <div class="flex items-center gap-2 text-rose-800 font-bold truncate">
+                <span class="inline-block w-2.5 h-2.5 rounded-full bg-rose-600 animate-ping shrink-0"></span>
+                <span>正在聆聽中…</span>
+                <span id="voice-interim" class="font-normal text-rose-600 italic truncate">請對著麥克風說出句子（可說「逗號、句號」）</span>
+              </div>
+              <button onclick="stopVoiceInput()" type="button" class="text-rose-700 hover:text-rose-900 underline font-bold shrink-0">停止</button>
+            </div>
+
+            <textarea id="para-editor" rows="7" oninput="handleEditorInput()"
+              placeholder="請在這裡輸入這一段的內容……（提示：可點擊上方「🎙️ 語音輸入」用說的寫作文，或點擊右側寶庫直接插入好詞佳句！）"
+              class="w-full manuscript-paper text-base sm:text-lg text-stone-800 p-3 rounded-2xl border border-amber-200 focus:outline-none focus:ring-2 focus:ring-amber-500 resize-none"></textarea>
+            
+            <div class="mt-3 flex items-center justify-between">
+              <button onclick="prevPara()" id="btn-prev-para" class="text-xs sm:text-sm font-bold text-stone-600 hover:text-stone-900 bg-stone-100 hover:bg-stone-200 px-4 py-2 rounded-xl transition disabled:opacity-40">
+                ← 上一段
+              </button>
+              <span class="text-xs text-stone-500">全篇總字數：<strong id="total-word-count" class="text-amber-700 text-sm">0</strong> 字</span>
+              <button onclick="nextPara()" id="btn-next-para" class="text-xs sm:text-sm font-bold text-white bg-amber-600 hover:bg-amber-700 px-4 py-2 rounded-xl transition shadow-sm">
+                下一段 →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Interactive Word & Sentence Treasure Box -->
+        <div class="lg:col-span-5 bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-amber-200 flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between border-b border-amber-100 pb-2">
+              <h3 class="font-extrabold text-amber-900 text-base sm:text-lg flex items-center gap-1.5">
+                <span>💎</span> 好詞佳句寶庫
+              </h3>
+              <span class="text-[11px] bg-emerald-100 text-emerald-800 font-bold px-2.5 py-0.5 rounded-full">點擊按鈕直接插入！</span>
+            </div>
+
+            <!-- Category 1: Idioms -->
+            <div>
+              <h4 class="text-xs font-extrabold text-rose-700 mb-2">1. 神態與心情成語（點擊插入）</h4>
+              <div class="flex flex-wrap gap-1.5" id="bank-idioms">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <!-- Category 2: Actions & Sounds -->
+            <div>
+              <h4 class="text-xs font-extrabold text-sky-700 mb-2">2. 動作與聲音摹寫詞（點擊插入）</h4>
+              <div class="flex flex-wrap gap-1.5" id="bank-sensory">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <!-- Category 3: Magic Sentence Patterns -->
+            <div>
+              <h4 class="text-xs font-extrabold text-amber-700 mb-2">3. 必備魔法句型（點擊插入模板）</h4>
+              <div class="space-y-2" id="bank-patterns">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <!-- Category 4: Good Sentence Examples -->
+            <div>
+              <h4 class="text-xs font-extrabold text-emerald-700 mb-2">4. 五感摹寫佳句參考（點擊插入參考）</h4>
+              <div class="space-y-2" id="bank-sentences">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-stone-100 text-center">
+            <button onclick="switchTab('checklist')" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-4 rounded-2xl shadow-sm transition text-sm">
+              寫完了！前往「自我檢核與成品預覽」 ➔
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 自我檢核與成品預覽 ==================== -->
+    <section id="tab-checklist" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Left 5 Cols: Student Self-Checklist -->
+        <div class="lg:col-span-5 bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-amber-200 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-extrabold text-stone-800 flex items-center gap-2">
+              <span>✅</span> 學生自我檢核表
+            </h3>
+            <span id="check-score-badge" class="bg-amber-100 text-amber-800 text-xs font-extrabold px-3 py-1 rounded-full">
+              已完成 0 / 6 項
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-stone-600">
+            請對照右邊的文章預覽，檢查自己是否做到了以下六個寫作任務（系統也會自動幫你偵測部分項目喔！）：
+          </p>
+
+          <div class="space-y-2.5" id="checklist-items">
+            <!-- Populated by JS -->
+          </div>
+
+          <div id="congrats-banner" class="hidden bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200 rounded-2xl p-4 text-center space-y-1">
+            <div class="text-2xl">🏆🎉</div>
+            <div class="font-extrabold text-emerald-800 text-sm sm:text-base">太棒了！你已經完成所有寫作檢核！</div>
+            <p class="text-xs text-emerald-700">你就像故事裡的小精靈一樣用心，快把作品複製或列印出來分享吧！</p>
+          </div>
+        </div>
+
+        <!-- Right 7 Cols: Full Essay Preview & Export -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-stone-200 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-stone-200 mb-5">
+              <div>
+                <span class="text-xs font-bold text-amber-700">📄 完整文章預覽</span>
+                <h2 id="preview-title" class="text-xl sm:text-2xl font-black text-stone-800 mt-0.5">教室裡的「小精靈」</h2>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="copyFullEssay()" class="bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm transition flex items-center gap-1.5">
+                  <span>📋</span> 一鍵複製全文
+                </button>
+                <button onclick="clearAllDraft()" class="bg-stone-100 hover:bg-rose-100 text-stone-600 hover:text-rose-700 text-xs sm:text-sm font-bold px-3 py-2.5 rounded-xl transition">
+                  🗑️ 清空重寫
+                </button>
+              </div>
+            </div>
+
+            <!-- Article Body -->
+            <div id="preview-body" class="space-y-4 text-base sm:text-lg text-stone-800 leading-loose bg-amber-50/40 p-5 rounded-2xl border border-amber-100 min-h-[300px]">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-stone-100 flex items-center justify-between text-xs text-stone-500">
+            <span>總字數統計：<strong id="preview-word-count" class="text-amber-700 text-sm">0</strong> 字</span>
+            <button onclick="switchTab('workshop')" class="text-amber-700 hover:underline font-bold">
+              ← 返回分段寫作台繼續修改
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Hidden textarea for reliable clipboard copy -->
+  <textarea id="clipboard-helper" class="sr-only" aria-hidden="true"></textarea>
+
+  <script>
+    // --- DATA DEFINITIONS ---
+    const paragraphGuides = [
+      {
+        title: "第一段（起）：遇到麻煩或發現奇妙現象",
+        badge: "建議 60～100 字",
+        questions: [
+          "這件事發生在什麼時候、哪個地點？（例如：放學前的教室、早上的客廳）",
+          "原本發生了什麼讓人煩惱或凌亂的狀況？（例如：打掃時間快結束了，垃圾桶卻滿出來）",
+          "過了一會兒或隔天早上，你發現眼前出現了什麼「奇蹟般的改變」？",
+          "看到這個改變時，你的心裡有什麼疑問？（試著用上「百思不解」或「喜出望外」）"
+        ]
+      },
+      {
+        title: "第二段（承）：偷偷觀察，發現「小精靈」的身影",
+        badge: "建議 80～120 字",
+        questions: [
+          "你是怎麼決定要找出真相的？（試著用上「與其……不如……」造句）",
+          "你在什麼時間、躲在或站在哪裡觀察到這位「小精靈」？",
+          "你聽到了什麼聲音？（例如：掃把沙沙聲、輕輕的腳步聲、滴答滴答聲）",
+          "你看見他的外表、表情和動作是什麼樣子？（例如：額頭冒著汗水、彎著腰、雙手熟練地整理）"
+        ]
+      },
+      {
+        title: "第三段（轉）：觀察對方的需要，準備「答謝禮物」",
+        badge: "建議 70～110 字",
+        questions: [
+          "看見他默默付出的模樣，你的心裡有什麼感受？（試著用上「目不轉睛」或「感動不已」）",
+          "你仔細觀察，發現這位「小精靈」最需要什麼幫助或休息？（例如：他看起來很口渴、每天都要一個人搬重物）",
+          "你決定準備什麼樣的「特別禮物」或「秘密行動」來答謝他？",
+          "在準備這份感謝的過程中，你的心情是怎樣的？"
+        ]
+      },
+      {
+        title: "第四段（合）：驚喜時刻與雙向的幸福感",
+        badge: "建議 60～100 字",
+        questions: [
+          "當那位「小精靈」發現你的禮物或貼心行動時，他的表情和動作有什麼變化？（例如：睜大眼睛、露出笑容）",
+          "他說了什麼話？或做了什麼反應？（記得使用引號「」）",
+          "看著他開心的模樣，你的心裡有什麼體會？（呼應「幫助別人與懂得感恩，是最幸福的事」）"
+        ]
+      }
+    ];
+
+    const wordBank = {
+      idioms: [
+        { word: "百思不解", desc: "想了很久還是不明白" },
+        { word: "喜出望外", desc: "遇到意外的喜事而特別高興" },
+        { word: "目不轉睛", desc: "非常專注地看著" },
+        { word: "嘖嘖稱奇", desc: "不停地讚嘆奇妙" },
+        { word: "滿心歡喜", desc: "心裡充滿快樂" },
+        { word: "恍然大悟", desc: "突然完全明白了" },
+        { word: "感動不已", desc: "非常感動" },
+        { word: "手舞足蹈", desc: "高興得跳起舞來" }
+      ],
+      sensory: [
+        { word: "輕手輕腳", desc: "動作很輕，怕發出聲音" },
+        { word: "全神貫注", desc: "精神非常集中" },
+        { word: "熟練", desc: "動作流暢純熟" },
+        { word: "一絲不苟", desc: "做事非常認真仔細" },
+        { word: "沙沙作響", desc: "聽覺摹寫：掃地或翻書聲" },
+        { word: "滴答滴答", desc: "聽覺摹寫：時鐘走動聲" },
+        { word: "一溜煙", desc: "形容跑得很快" }
+      ],
+      patterns: [
+        { label: "轉折句：雖然……卻……", text: "雖然他一句話也沒說，額頭上卻早已布滿了晶瑩的汗珠。" },
+        { label: "選擇句：與其……不如……", text: "與其坐在位子上胡亂猜想，不如趁下課時偷偷觀察找出真相。" }
+      ],
+      sentences: [
+        { label: "五感摹寫（聽覺＋視覺）", text: "教室裡安靜得連時鐘「滴答滴答」的聲音都聽得一清二楚，只見他彎著腰，用掃把「沙沙、沙沙」地把角落的紙屑掃得一乾二淨。" },
+        { label: "溫暖結局（情感昇華）", text: "看著他臉上綻放出太陽般溫暖的笑容，我的心裡也像喝了一口蜂蜜水一樣，充滿了甜甜的幸福與喜悅。" }
+      ]
+    };
+
+    const checklistDefinitions = [
+      { id: "chk-0", title: "1. 結構完整", desc: "我有按照「發現奇蹟 → 觀察真相 → 準備答謝 → 幸福結局」四段來寫。" },
+      { id: "chk-1", title: "2. 感官描寫", desc: "我在第二段寫出了至少一種「聲音（聽覺）」和「動作（視覺）」的細節。" },
+      { id: "chk-2", title: "3. 成語運用", desc: "我在文章中正確使用了至少 2 個好詞寶庫裡的四字語詞（如：百思不解）。" },
+      { id: "chk-3", title: "4. 句型挑戰", desc: "我有成功用上「雖然……卻……」或「與其……不如……」的句型。" },
+      { id: "chk-4", title: "5. 貼心主題", desc: "我準備的感謝方式，是真的有觀察到對方的需要，而不只是隨便送東西。" },
+      { id: "chk-5", title: "6. 標點符號", desc: "我有正確使用引號「」寫出人物的對話，並且沒有錯別字。" }
+    ];
+
+    // --- STATE ---
+    let currentPara = 0;
+    let draft = {
+      title: "教室裡的「小精靈」",
+      paragraphs: ["", "", "", ""],
+      checks: [false, false, false, false, false, false]
+    };
+
+    // --- VOICE INPUT STATE ---
+    let recognition = null;
+    let isRecording = false;
+
+    // --- INITIALIZATION ---
+    function init() {
+      try {
+        const saved = localStorage.getItem("shoemaker_writing_draft_v1");
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && Array.isArray(parsed.paragraphs)) {
+            draft = parsed;
+          }
+        }
+      } catch (e) {
+        console.warn("LocalStorage unavailable", e);
+      }
+
+      document.getElementById("essay-title").value = draft.title;
+      renderWordBank();
+      selectPara(0);
+      updateCounts();
+      renderChecklist();
+      initSpeechRecognition();
+    }
+
+    // --- SPEECH RECOGNITION (VOICE TO TEXT) ---
+    function initSpeechRecognition() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        const btn = document.getElementById("btn-voice");
+        if (btn) {
+          btn.title = "此瀏覽器不支援語音輸入，建議使用 Chrome 或 Edge";
+        }
+        return;
+      }
+
+      recognition = new SpeechRecognition();
+      recognition.lang = "zh-TW";
+      recognition.continuous = true;
+      recognition.interimResults = true;
+
+      recognition.onstart = () => {
+        isRecording = true;
+        updateVoiceUI(true);
+        showToast("麥克風已開啟！請開始說話（說「逗號、句號」可自動變標點）", "🎙️");
+      };
+
+      recognition.onresult = (event) => {
+        let interimTranscript = "";
+        let finalTranscript = "";
+
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          const transcript = event.results[i][0].transcript;
+          if (event.results[i].isFinal) {
+            finalTranscript += transcript;
+          } else {
+            interimTranscript += transcript;
+          }
+        }
+
+        const interimEl = document.getElementById("voice-interim");
+        if (interimEl) {
+          interimEl.textContent = interimTranscript || "請繼續說話…";
+        }
+
+        if (finalTranscript) {
+          const formattedText = formatSpokenPunctuation(finalTranscript);
+          insertTextSilently(formattedText);
+        }
+      };
+
+      recognition.onerror = (event) => {
+        console.warn("Speech recognition error:", event.error);
+        isRecording = false;
+        updateVoiceUI(false);
+        if (event.error === "not-allowed") {
+          showToast("無法存取麥克風，請允許瀏覽器使用麥克風權限！", "⚠️");
+        } else if (event.error === "no-speech") {
+          showToast("沒有偵測到聲音，語音輸入已自動暫停", "🎙️");
+        } else {
+          showToast("語音辨識發生中斷，請再試一次", "⚠️");
+        }
+      };
+
+      recognition.onend = () => {
+        isRecording = false;
+        updateVoiceUI(false);
+      };
+    }
+
+    function formatSpokenPunctuation(text) {
+      return text
+        .replace(/逗號|逗點/g, "，")
+        .replace(/句號|句點/g, "。")
+        .replace(/驚嘆號|感嘆號/g, "！")
+        .replace(/問號/g, "？")
+        .replace(/頓號/g, "、")
+        .replace(/冒號/g, "：")
+        .replace(/上引號|前引號/g, "「")
+        .replace(/下引號|後引號/g, "」");
+    }
+
+    function insertTextSilently(text) {
+      const editor = document.getElementById("para-editor");
+      const start = editor.selectionStart;
+      const end = editor.selectionEnd;
+      const currentVal = editor.value;
+
+      editor.value = currentVal.substring(0, start) + text + currentVal.substring(end);
+      editor.focus();
+      const newCursor = start + text.length;
+      editor.setSelectionRange(newCursor, newCursor);
+      handleEditorInput();
+    }
+
+    function toggleVoiceInput() {
+      if (!recognition) {
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRecognition) {
+          showToast("目前的瀏覽器不支援語音輸入，請改用 Chrome 或 Edge 瀏覽器開啟！", "⚠️");
+          return;
+        }
+        initSpeechRecognition();
+      }
+
+      if (isRecording) {
+        stopVoiceInput();
+      } else {
+        try {
+          recognition.start();
+        } catch (e) {
+          console.warn("Recognition start error:", e);
+        }
+      }
+    }
+
+    function stopVoiceInput() {
+      if (recognition && isRecording) {
+        recognition.stop();
+        isRecording = false;
+        updateVoiceUI(false);
+        showToast("已停止語音輸入", "⏹️");
+      }
+    }
+
+    function updateVoiceUI(active) {
+      const btn = document.getElementById("btn-voice");
+      const icon = document.getElementById("voice-icon");
+      const label = document.getElementById("voice-label");
+      const statusBar = document.getElementById("voice-status-bar");
+      const interimEl = document.getElementById("voice-interim");
+
+      if (active) {
+        btn.className = "text-xs bg-rose-600 text-white border border-rose-700 font-bold px-3 py-1.5 rounded-xl transition flex items-center gap-1.5 shadow-md recording-pulse";
+        icon.textContent = "⏹️";
+        label.textContent = "停止錄音";
+        statusBar.classList.remove("hidden");
+        if (interimEl) interimEl.textContent = "請對著麥克風說出句子（可說「逗號、句號」）";
+      } else {
+        btn.className = "text-xs bg-rose-100 hover:bg-rose-200 text-rose-800 border border-rose-300 font-bold px-3 py-1.5 rounded-xl transition flex items-center gap-1.5 shadow-sm";
+        icon.textContent = "🎙️";
+        label.textContent = "語音輸入";
+        statusBar.classList.add("hidden");
+      }
+    }
+
+    function saveDraft() {
+      draft.title = document.getElementById("essay-title").value || "教室裡的「小精靈」";
+      try {
+        localStorage.setItem("shoemaker_writing_draft_v1", JSON.stringify(draft));
+      } catch (e) {
+        // Ignore storage errors in restricted iframes
+      }
+    }
+
+    function showToast(msg, icon = "✨") {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-msg").textContent = msg;
+      document.getElementById("toast-icon").textContent = icon;
+      toast.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 2400);
+    }
+
+    // --- NAVIGATION ---
+    function switchTab(tabName) {
+      if (isRecording) {
+        stopVoiceInput();
+      }
+      ["structure", "workshop", "checklist"].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.add("hidden");
+        const btn = document.getElementById(`nav-${t}`);
+        btn.classList.remove("tab-active");
+        btn.classList.add("text-amber-100", "hover:bg-white/10");
+      });
+
+      document.getElementById(`tab-${tabName}`).classList.remove("hidden");
+      const activeBtn = document.getElementById(`nav-${tabName}`);
+      activeBtn.classList.add("tab-active");
+      activeBtn.classList.remove("text-amber-100", "hover:bg-white/10");
+
+      if (tabName === "checklist") {
+        autoDetectChecklist();
+        renderChecklist();
+        renderPreview();
+      }
+    }
+
+    // --- WORKSHOP LOGIC ---
+    function setTopic(newTitle) {
+      document.getElementById("essay-title").value = newTitle;
+      saveDraft();
+      showToast(`已切換題目為《${newTitle}》`, "📝");
+    }
+
+    function selectPara(idx) {
+      currentPara = idx;
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`p-btn-${i}`);
+        if (i === idx) {
+          btn.className = "p-tab-btn bg-amber-600 text-white py-2 px-2 rounded-xl text-xs sm:text-sm font-bold transition text-center shadow-sm";
+        } else {
+          btn.className = "p-tab-btn bg-stone-100 text-stone-700 hover:bg-amber-50 py-2 px-2 rounded-xl text-xs sm:text-sm font-bold transition text-center";
+        }
+      }
+
+      const guide = paragraphGuides[idx];
+      document.getElementById("para-guide-title").textContent = guide.title;
+      document.getElementById("para-guide-badge").textContent = guide.badge;
+
+      const qList = document.getElementById("para-questions");
+      qList.innerHTML = guide.questions.map(q => `<li>${q}</li>`).join("");
+
+      const editor = document.getElementById("para-editor");
+      editor.value = draft.paragraphs[idx] || "";
+
+      document.getElementById("btn-prev-para").disabled = (idx === 0);
+      document.getElementById("btn-next-para").textContent = (idx === 3) ? "完成去檢查 →" : "下一段 →";
+    }
+
+    function handleEditorInput() {
+      const val = document.getElementById("para-editor").value;
+      draft.paragraphs[currentPara] = val;
+      saveDraft();
+      updateCounts();
+    }
+
+    function prevPara() {
+      if (currentPara > 0) selectPara(currentPara - 1);
+    }
+
+    function nextPara() {
+      if (currentPara < 3) {
+        selectPara(currentPara + 1);
+      } else {
+        switchTab("checklist");
+      }
+    }
+
+    function countChineseChars(str) {
+      return str.replace(/\s+/g, "").length;
+    }
+
+    function updateCounts() {
+      let total = 0;
+      for (let i = 0; i < 4; i++) {
+        const len = countChineseChars(draft.paragraphs[i] || "");
+        total += len;
+        document.getElementById(`p-count-${i}`).textContent = `${len} 字`;
+      }
+      document.getElementById("total-word-count").textContent = total;
+    }
+
+    // --- WORD BANK & INSERTION ---
+    function renderWordBank() {
+      const idiomsEl = document.getElementById("bank-idioms");
+      idiomsEl.innerHTML = wordBank.idioms.map(item => `
+        <button onclick="insertText('${item.word}')" title="${item.desc}"
+          class="bg-rose-50 hover:bg-rose-100 active:scale-95 text-rose-800 border border-rose-200 text-xs font-bold px-2.5 py-1.5 rounded-xl transition">
+          + ${item.word}
+        </button>
+      `).join("");
+
+      const sensoryEl = document.getElementById("bank-sensory");
+      sensoryEl.innerHTML = wordBank.sensory.map(item => `
+        <button onclick="insertText('${item.word}')" title="${item.desc}"
+          class="bg-sky-50 hover:bg-sky-100 active:scale-95 text-sky-800 border border-sky-200 text-xs font-bold px-2.5 py-1.5 rounded-xl transition">
+          + ${item.word}
+        </button>
+      `).join("");
+
+      const patternsEl = document.getElementById("bank-patterns");
+      patternsEl.innerHTML = wordBank.patterns.map(item => `
+        <button onclick="insertText('${item.text}')"
+          class="w-full text-left bg-amber-50 hover:bg-amber-100 active:scale-[0.99] border border-amber-200 p-2.5 rounded-xl transition group">
+          <div class="text-xs font-extrabold text-amber-800 flex items-center justify-between">
+            <span>${item.label}</span>
+            <span class="text-[11px] text-amber-600 group-hover:underline">點擊插入</span>
+          </div>
+          <div class="text-xs text-stone-600 mt-0.5">${item.text}</div>
+        </button>
+      `).join("");
+
+      const sentencesEl = document.getElementById("bank-sentences");
+      sentencesEl.innerHTML = wordBank.sentences.map(item => `
+        <button onclick="insertText('${item.text}')"
+          class="w-full text-left bg-emerald-50 hover:bg-emerald-100 active:scale-[0.99] border border-emerald-200 p-2.5 rounded-xl transition group">
+          <div class="text-xs font-extrabold text-emerald-800 flex items-center justify-between">
+            <span>${item.label}</span>
+            <span class="text-[11px] text-emerald-600 group-hover:underline">點擊插入</span>
+          </div>
+          <div class="text-xs text-stone-600 mt-0.5 line-clamp-2">${item.text}</div>
+        </button>
+      `).join("");
+    }
+
+    function insertText(text) {
+      const editor = document.getElementById("para-editor");
+      const start = editor.selectionStart;
+      const end = editor.selectionEnd;
+      const currentVal = editor.value;
+
+      editor.value = currentVal.substring(0, start) + text + currentVal.substring(end);
+      editor.focus();
+      const newCursor = start + text.length;
+      editor.setSelectionRange(newCursor, newCursor);
+
+      handleEditorInput();
+      showToast(`已插入「${text.length > 10 ? text.slice(0, 10) + "…" : text}」`, "🪄");
+    }
+
+    function insertPunctuation(punc) {
+      const editor = document.getElementById("para-editor");
+      const start = editor.selectionStart;
+      const end = editor.selectionEnd;
+      const currentVal = editor.value;
+
+      editor.value = currentVal.substring(0, start) + punc + currentVal.substring(end);
+      editor.focus();
+      const offset = (punc === "「」") ? 1 : punc.length;
+      editor.setSelectionRange(start + offset, start + offset);
+      handleEditorInput();
+    }
+
+    function loadSampleDraft() {
+      draft.title = "教室裡的「小精靈」";
+      draft.paragraphs = [
+        "星期五下午打掃時間快結束時，教室後方的回收箱卻還堆得像小山一樣高，地上也散落著許多碎紙屑。正當大家急得滿頭大汗時，奇蹟發生了！隔天一早我走進教室，發現地板亮晶晶的，回收箱也整整齊齊，讓我感到百思不解。",
+        "與其坐在位子上胡亂猜想，不如趁午休時偷偷觀察找出真相。當牆上時鐘「滴答滴答」響著時，我躲在門後看見班長小宇輕手輕腳地走出來，拿起掃把「沙沙、沙沙」地把角落掃乾淨。雖然他一句話也沒說，額頭上卻早已布滿了晶瑩的汗珠。",
+        "我看得目不轉睛，心裡既佩服又感動不已。我發現小宇每天都忙到連喝水的時間都沒有，水壺也總是空空的，於是決定在第二天早自習前，偷偷幫他把水壺裝滿溫開水，並在旁邊放了一張畫著笑臉的感謝小卡。",
+        "小宇回到座位發現卡片和水壺時，驚訝得睜大眼睛，隨即滿心歡喜地說：「謝謝你，這真是我收過最貼心的禮物！」看著他臉上綻放出溫暖的笑容，我的心裡也充滿了幸福與喜悅。"
+      ];
+      document.getElementById("essay-title").value = draft.title;
+      saveDraft();
+      selectPara(currentPara);
+      updateCounts();
+      showToast("已載入示範文章，你可以參考或修改成自己的故事！", "📖");
+    }
+
+    // --- CHECKLIST & PREVIEW ---
+    function autoDetectChecklist() {
+      const fullText = draft.paragraphs.join("");
+      // 0: 4 paragraphs non-empty
+      if (draft.paragraphs.every(p => countChineseChars(p) >= 15)) {
+        draft.checks[0] = true;
+      }
+      // 2: At least 2 idioms from bank
+      const idiomCount = wordBank.idioms.filter(i => fullText.includes(i.word)).length;
+      if (idiomCount >= 2) {
+        draft.checks[2] = true;
+      }
+      // 3: Magic sentence pattern
+      if ((fullText.includes("雖然") && fullText.includes("卻")) || (fullText.includes("與其") && fullText.includes("不如"))) {
+        draft.checks[3] = true;
+      }
+      // 5: Quotation marks
+      if (fullText.includes("「") && fullText.includes("」")) {
+        draft.checks[5] = true;
+      }
+      saveDraft();
+    }
+
+    function toggleCheck(idx) {
+      draft.checks[idx] = !draft.checks[idx];
+      saveDraft();
+      renderChecklist();
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById("checklist-items");
+      container.innerHTML = checklistDefinitions.map((item, idx) => {
+        const checked = draft.checks[idx];
+        return `
+          <div onclick="toggleCheck(${idx})"
+            class="cursor-pointer p-3 rounded-2xl border transition-all flex items-start gap-3 ${checked ? 'bg-emerald-50/80 border-emerald-300' : 'bg-stone-50 border-stone-200 hover:bg-amber-50/50'}">
+            <div class="w-6 h-6 rounded-lg flex items-center justify-center shrink-0 mt-0.5 font-bold text-sm ${checked ? 'bg-emerald-600 text-white' : 'bg-white border-2 border-stone-300 text-transparent'}">
+              ✓
+            </div>
+            <div>
+              <div class="font-bold text-sm ${checked ? 'text-emerald-900' : 'text-stone-800'}">${item.title}</div>
+              <div class="text-xs text-stone-600 mt-0.5 leading-relaxed">${item.desc}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const completed = draft.checks.filter(Boolean).length;
+      document.getElementById("check-score-badge").textContent = `已完成 ${completed} / 6 項`;
+
+      const congrats = document.getElementById("congrats-banner");
+      if (completed === 6) {
+        congrats.classList.remove("hidden");
+      } else {
+        congrats.classList.add("hidden");
+      }
+    }
+
+    function renderPreview() {
+      document.getElementById("preview-title").textContent = draft.title || "教室裡的「小精靈」";
+      const bodyEl = document.getElementById("preview-body");
+      const labels = ["第一段（起）", "第二段（承）", "第三段（轉）", "第四段（合）"];
+
+      let total = 0;
+      bodyEl.innerHTML = draft.paragraphs.map((p, idx) => {
+        const trimmed = p.trim();
+        total += countChineseChars(trimmed);
+        if (!trimmed) {
+          return `<p class="text-stone-400 italic text-sm">（${labels[idx]}尚未填寫內容……）</p>`;
+        }
+        return `<p class="indent-8 text-justify">${escapeHtml(trimmed)}</p>`;
+      }).join("");
+
+      document.getElementById("preview-word-count").textContent = total;
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function copyFullEssay() {
+      const title = draft.title || "教室裡的「小精靈」";
+      const paras = draft.paragraphs.map(p => p.trim()).filter(Boolean).map(p => "　　" + p).join("\n");
+      if (!paras) {
+        showToast("文章目前還是空的，先去寫作台寫幾句話吧！", "⚠️");
+        return;
+      }
+      const fullText = `${title}\n\n${paras}`;
+      const helper = document.getElementById("clipboard-helper");
+      helper.value = fullText;
+      helper.select();
+      try {
+        document.execCommand("copy");
+        showToast("已成功複製整篇文章！可直接貼到 Word 或作業單", "📋");
+      } catch (err) {
+        showToast("複製失敗，請手動選取文字複製", "⚠️");
+      }
+    }
+
+    function clearAllDraft() {
+      draft = {
+        title: "教室裡的「小精靈」",
+        paragraphs: ["", "", "", ""],
+        checks: [false, false, false, false, false, false]
+      };
+      document.getElementById("essay-title").value = draft.title;
+      saveDraft();
+      selectPara(0);
+      updateCounts();
+      renderChecklist();
+      renderPreview();
+      showToast("已清空所有草稿，可以重新開始創作囉！", "🧹");
+    }
+
+    window.onload = init;
+  </script>
+</body>
+</html>
